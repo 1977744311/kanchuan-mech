@@ -13,7 +13,7 @@ description: 为「看穿」制作机构——把一样日常物品做成可以�
 
 校验、出预览图、查穿模、上传都用这个 skill 自带的 `scripts/kcm.mjs`（Node.js 18 以上，不用装依赖；不在 skill 目录里运行时写全路径）。画图和检查在机构库服务端做，用的是和眼镜上同一份渲染器，所以要联网。
 
-这个 skill 没有写默认的机构库地址：先问用户要，用 `--server` 传给脚本。要连别的机构库，加 `--server 地址`，或者设环境变量 `KANCHUAN_SERVER`。
+默认的机构库是 https://tonedom.com/aiui/kanchuan。要连别的机构库，加 `--server 地址`，或者设环境变量 `KANCHUAN_SERVER`。
 
 ## 目标：像真东西的拆解图，讲得清原理
 
@@ -32,8 +32,9 @@ description: 为「看穿」制作机构——把一样日常物品做成可以�
 4. **写运动。** 定轨道（每条轨道一个物理量：扳手角度、阀的开度、行程），再写各零件的 `motion`。能用 `follow` 就不要抄表达式。弹簧、链条的端点用 `{ "on": …, "p": … }` 挂在零件上。箭头、水流的 `show` 也挂在轨道上（`"show": "valve > 0.5"`），不要另写时间窗。
 5. **让它看得清。** 对照格式说明的「让它看得清」一节：机构只占一小块就加 `demo.focus`，外壳挡视线就标 `ghost` 或用 `cut` 剖开，视角太侧就调 `camera.yaw`。
 6. **写字幕、常见毛病。** 字幕每条对应一个动作阶段。毛病写真实常见的，指向出问题的零件。
-7. **自检，改到全过。** 见下。
-8. **上传。**
+7. **写机构知识。** 参照格式说明的「机构知识」一节，在同一个文件里写 `knowledge`。用一条原理、一条零件关系和一个专题回答一个具体问题。时间取自实际演示，零件 id 必须存在。可确认的假设才做参数实验，条件变化要让动画中的运动或可见性发生变化。排查只用能直接观察的现象，结论说明可能性，无法判断时结束。没有这些依据的能力可以省略。
+8. **自检，改到全过。** 见下。
+9. **上传。**
 
 ## 自检
 
@@ -65,6 +66,17 @@ node scripts/kcm.mjs collide my.json     # 演示中哪些零件的顶点跑进�
 
 校验报的每条错误都带路径（`parts[2].motion.move[1]：用了没定义的变量 nope`），照着改。
 
+### 检查讲解和实验
+
+```bash
+node scripts/kcm.mjs preview references/examples/washer.json --lesson transmission
+node scripts/kcm.mjs preview references/examples/washer.json --experiment belt_off --at 1,3,5
+node scripts/kcm.mjs preview references/examples/check_valve.json --experiment spring_failed
+node scripts/kcm.mjs preview references/examples/desk_drawer.json --experiment no_damping
+```
+
+每次预览后打开图检查。对照相同时刻的正常与实验画面，确认输入与输出的差异符合讲解。再到网页「做一个」试播，分别沿“是”“否”“不清楚”排查一次。修改零件和运动后重新检查引用、镜头与说明。
+
 ## 上传
 
 ```bash
@@ -72,6 +84,8 @@ node scripts/kcm.mjs push my.json
 ```
 
 成功后打印 4 位编号。对眼镜说「打开 1 2 3 4」就能看。编辑口令存在当前目录的 `.kanchuan-keys.json`，以后同一个 id 再 push 就是更新；这个文件别提交到公开的地方。**上传是公开的，动手前先和用户确认。**
+
+公共机构库先审后发：刚上传的机构按编号、链接马上能看，审核通过后才出现在机构库和搜索里。名字、说明、字幕、毛病里不能有网址、联系方式和长串号码。每个来源每天能新建的数量有限，太频繁会回「过一分钟再试」。
 
 也可以在网页的「做一个」里发布。
 

@@ -239,7 +239,7 @@
         },
         {
           "move": [
-            "slide",
+            "slide * stroke",
             0,
             0
           ]
@@ -300,5 +300,80 @@
       "cause": "插杆生锈缺油",
       "part": "bolt"
     }
-  ]
+  ],
+  "knowledge": {
+    "principles": [
+      "插杆沿底板上的导套滑动，穿进固定在门框上的扣座，挡住门的开启方向。"
+    ],
+    "questions": [
+      "插杆怎样把门锁住？"
+    ],
+    "relations": [
+      {
+        "from": "bolt",
+        "to": "keeper",
+        "type": "lock",
+        "text": "插杆伸入扣座后，扣座的侧壁限制插杆横向移动。"
+      }
+    ],
+    "chapters": [
+      {
+        "id": "bolt_lock",
+        "name": "插杆怎样把门锁住",
+        "from": 1.4,
+        "to": 4.3,
+        "parts": [
+          "bolt",
+          "keeper"
+        ],
+        "text": "盯住插杆前端。它先穿进门框的扣座，手柄随后落回槽里。"
+      }
+    ],
+    "parameters": {
+      "stroke": {
+        "type": "number",
+        "name": "行程比例",
+        "min": 0,
+        "max": 1,
+        "default": 1
+      }
+    },
+    "experiments": [
+      {
+        "id": "short_stroke",
+        "name": "行程只剩四分之一",
+        "part": "bolt",
+        "set": {
+          "stroke": 0.25
+        },
+        "captions": [
+          {
+            "at": 0,
+            "text": "手柄照常抬起，插杆可移动的距离缩短。"
+          },
+          {
+            "at": 1.6,
+            "text": "插杆只向前滑动很短一段，前端够不到扣座。"
+          }
+        ]
+      }
+    ],
+    "diagnostics": [
+      {
+        "symptom": "插不进去",
+        "root": {
+          "part": "keeper",
+          "question": "插杆前端能碰到扣座吗？",
+          "yes": {
+            "part": "keeper",
+            "detail": "可能是扣座与插杆没有对齐"
+          },
+          "no": {
+            "part": "bolt",
+            "detail": "可能是插杆滑动距离不足"
+          }
+        }
+      }
+    ]
+  }
 }

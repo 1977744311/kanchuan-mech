@@ -92,5 +92,43 @@
     { "symptom": "压下去没劲", "cause": "皮碗干裂，抹点油或换新", "part": "cup" },
     { "symptom": "手柄自己弹起", "cause": "单向阀钢珠卡住关不严", "part": "valve" },
     { "symptom": "接头嘶嘶漏气", "cause": "气嘴胶垫老化", "part": "hose" }
-  ]
+  ],
+  "knowledge": {
+    "principles": [
+      "气筒下压时气压顶开钢珠。气流一停，弹簧和反向压差让钢珠回到阀座。"
+    ],
+    "questions": [
+      "为什么空气不会倒流？"
+    ],
+    "relations": [
+      {
+        "from": "valve",
+        "to": "hose",
+        "type": "flow",
+        "text": "钢珠离座时，压缩空气才能通过单向阀进入气管。"
+      }
+    ],
+    "chapters": [
+      {
+        "id": "pump_seat",
+        "name": "为什么空气不会倒流",
+        "from": 3.6,
+        "to": 5.6,
+        "parts": [
+          "valve",
+          "hose"
+        ],
+        "text": "看气管入口的钢珠先移开再回位。它回到阀座时，反向的通路就关上了。",
+        "center": [
+          5,
+          3,
+          0
+        ],
+        "zoom": 5
+      }
+    ],
+    "shells": [
+      "barrel"
+    ]
+  }
 }

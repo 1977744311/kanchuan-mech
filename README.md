@@ -9,8 +9,8 @@
 | 文件 | 是什么 |
 | --- | --- |
 | [`skills/kanchuan-mech/SKILL.md`](skills/kanchuan-mech/SKILL.md) | skill 本身：目标、步骤、自检、上传、常见错误 |
-| [`skills/kanchuan-mech/references/format.md`](skills/kanchuan-mech/references/format.md) | **格式规范**（`kanchuan.mech` 版本 1）：坐标、零件、形状、细节线、运动、表达式、字幕、常见毛病、怎么让它在眼镜上看得清 |
-| [`skills/kanchuan-mech/references/examples/`](skills/kanchuan-mech/references/examples/) | 完整的例子：打气筒、门插销 |
+| [`skills/kanchuan-mech/references/format.md`](skills/kanchuan-mech/references/format.md) | **格式规范**（`kanchuan.mech` 版本 1）：坐标、零件、形状、细节线、运动、表达式、字幕、机构知识、参数实验、故障排查 |
+| [`skills/kanchuan-mech/references/examples/`](skills/kanchuan-mech/references/examples/) | 包含打气筒、门插销、滚筒洗衣机、弹簧止回阀和缓闭抽屉 |
 | [`skills/kanchuan-mech/scripts/kcm.mjs`](skills/kanchuan-mech/scripts/kcm.mjs) | 命令行小工具（Node.js 18+，不用装依赖）：校验、出预览图、查穿模、上传、导出 GLB、导入 3D 模型 |
 
 ## 装进编码助手
@@ -40,11 +40,19 @@ node skills/kanchuan-mech/scripts/kcm.mjs preview my.json   # 预览图存到 .p
 node skills/kanchuan-mech/scripts/kcm.mjs push    my.json   # 上传，拿到 4 位编号
 ```
 
+在一份 JSON 里加入可选的 `knowledge`，就能让网页和眼镜播放同一段专题、显示零件关系、切换实验或按回答排查。试试滚筒洗衣机，先看电机怎样带动大轮，再对比传动皮带脱落后的动作。
+
+```bash
+cd skills/kanchuan-mech
+node scripts/kcm.mjs preview references/examples/washer.json --lesson transmission
+node scripts/kcm.mjs preview references/examples/washer.json --experiment belt_off --at 1,3,5
+```
+
 也可以打开机构库网页的「做一个」，粘贴 JSON 实时预览、发布。
 
 ## 机构库
 
-脚本里没有写默认地址：命令后面加 `--server 机构库地址`，或者设环境变量 `KANCHUAN_SERVER`。
+默认连 [https://tonedom.com/aiui/kanchuan](https://tonedom.com/aiui/kanchuan)：网页上能逛所有机构、粘贴 JSON 实时预览。要连别的机构库，命令后面加 `--server 地址`，或者设环境变量 `KANCHUAN_SERVER`。
 
 画图和检查都在机构库服务端做，用的是和眼镜上同一份渲染器，所以工具要联网。眼镜端和机构库服务端不在这个仓库里。
 

@@ -4,6 +4,7 @@
 //
 //   node kcm.mjs check   my.json                 校验 + 试画：字段、文字长度、表达式、每帧线段数、演示能不能走完
 //   node kcm.mjs preview my.json [输出目录]       出预览图到 .preview/<id>/（SVG，本机有 Chrome / Edge / rsvg-convert 时再转成 PNG）
+//   node kcm.mjs preview my.json --lesson transmission   或 --experiment belt_off，可用 --at 指定原时间轴上的秒数
 //   node kcm.mjs preview my.json --yaw 0 --pitch 0 --zoom 3 --center 4,3,0 --at 1.2,2.5   细看：指定视角、放大、取哪几个时刻
 //   node kcm.mjs collide my.json                 演示中哪些零件的顶点跑进了别的零件的实体里
 //   node kcm.mjs push    my.json                 上传到机构库，拿到 4 位编号；编辑口令存在当前目录的 .kanchuan-keys.json
@@ -18,7 +19,7 @@ import { tmpdir } from 'node:os';
 import { spawn, spawnSync } from 'node:child_process';
 import { pathToFileURL } from 'node:url';
 
-const DEFAULT_SERVER = "";  // 导出开源仓库时写进线上机构库的地址
+const DEFAULT_SERVER = "https://tonedom.com/aiui/kanchuan";  // 导出开源仓库时写进线上机构库的地址
 const LINE_BUDGET = 3600;
 
 // —— 参数 ——
@@ -69,7 +70,7 @@ function failed(d) {
   for (const e of d.errors || []) console.log('✗', e);
   process.exit(1);
 }
-const qs = () => { const p = new URLSearchParams(); for (const k of ['yaw', 'pitch', 'zoom', 'center', 'at']) if (flags[k] != null) p.set(k, flags[k]); const s = p.toString(); return s ? '?' + s : ''; };
+const qs = () => { const p = new URLSearchParams(); for (const k of ['yaw', 'pitch', 'zoom', 'center', 'at', 'lesson', 'experiment']) if (flags[k] != null) p.set(k, flags[k]); const s = p.toString(); return s ? '?' + s : ''; };
 
 if (cmd === 'check') {
   const { data: d } = await call('/api/validate', json);
@@ -119,6 +120,7 @@ if (cmd === 'check') {
   if (d.renamedTo) console.log('提醒： id 已被占用，这次存成了', d.renamedTo, '（要更新自己的机构，用当初上传时的 .kanchuan-keys.json）');
   console.log('✓ 已' + (mine ? '更新' : '上传') + '：' + d.entry.name + ' · 编号 ' + d.entry.code + ' · 每帧最多 ' + d.lines + ' 条线段');
   console.log('  网页 ' + server + '/#/m/' + d.entry.id + '   眼镜上说「打开 ' + d.entry.code.split('').join(' ') + '」');
+  if (d.pending) console.log('  正在审核：通过后才出现在机构库和搜索里；在那之前用编号或链接就能看。');
   if (d.key) console.log('  编辑口令存在 ' + keyFile + '：以后同一个 id 再 push 就是更新。别提交到公开仓库。');
 } else { console.error('不认识的命令：' + cmd + '\n' + USAGE); process.exit(1); }
 
