@@ -67,7 +67,7 @@
         { "type": "cyl", "from": [3, 2.7, 0], "to": [7.5, 2.7, 0], "r": 0.9, "inner": 0.5, "seg": 12 }
       ],
       "groups": [
-        { "id": "ball", "shapes": [{ "type": "sphere", "at": [4.2, 2.7, 0], "r": 0.45, "seg": 10 }], "motion": { "move": ["push * 0.9", 0, 0] } }
+        { "id": "ball", "shapes": [{ "type": "sphere", "at": [4.2, 2.7, 0], "r": 0.45, "seg": 10 }], "motion": { "move": ["push * 0.9 * outlet_free", 0, 0] } }
       ],
       "lines": [
         { "type": "spring", "from": { "on": "valve/ball", "p": [4.7, 2.7, 0] }, "to": [7.2, 2.7, 0], "r": 0.32, "turns": 5 }
@@ -86,7 +86,7 @@
   "extras": [
     { "type": "arrow", "show": "down", "from": [0, "y + 3.6", 1.2], "to": [0, "y + 1.2", 1.2], "head": 0.8 },
     { "type": "arrow", "show": "down", "from": [0, "y + 3.6", -1.2], "to": [0, "y + 1.2", -1.2], "head": 0.8 },
-    { "type": "arrow", "show": "push > 0.5", "from": [8.5, 4.2, 0], "to": [10.5, 4.6, 0.4], "head": 0.7 }
+    { "type": "arrow", "show": "outlet_free && push > 0.5", "from": [8.5, 4.2, 0], "to": [10.5, 4.6, 0.4], "head": 0.7 }
   ],
   "faults": [
     { "symptom": "压下去没劲", "cause": "皮碗干裂，抹点油或换新", "part": "cup" },
@@ -98,7 +98,8 @@
       "气筒下压时气压顶开钢珠。气流一停，弹簧和反向压差让钢珠回到阀座。"
     ],
     "questions": [
-      "为什么空气不会倒流？"
+      "为什么空气不会倒流？",
+      "单向阀打不开时还有空气送出去吗？"
     ],
     "relations": [
       {
@@ -125,6 +126,36 @@
           0
         ],
         "zoom": 5
+      }
+    ],
+    "parameters": {
+      "outlet_free": { "type": "boolean", "default": true, "name": "钢珠可以移动" }
+    },
+    "experiments": [
+      {
+        "id": "outlet_stuck", "name": "单向阀卡在关闭位置", "part": "valve",
+        "set": { "outlet_free": false },
+        "captions": [
+          { "at": 0, "text": "保持相同的活塞行程，假设钢珠卡在阀座上。" },
+          { "at": 3.2, "text": "皮碗下压，筒内空气受到压缩。" },
+          { "at": 4, "text": "钢珠没被顶开，气管入口的出气箭头消失了。" },
+          { "at": 5.6, "text": "再看一次。活塞仍在移动，气体却出不了单向阀。" }
+        ]
+      }
+    ],
+    "diagnostics": [
+      {
+        "symptom": "压下去没劲",
+        "root": {
+          "part": "cup", "detail": "先分清筒内和接头处的漏气声",
+          "question": "漏气声集中在气嘴附近吗？",
+          "yes": { "part": "hose", "detail": "可能是气嘴和气门之间没有密封好" },
+          "no": {
+            "part": "cup", "question": "能听见筒内有气流漏过的声音吗？",
+            "yes": { "part": "cup", "detail": "皮碗可能没能贴住筒壁" },
+            "no": { "part": "barrel", "detail": "单凭阻力小还不能判断漏气位置" }
+          }
+        }
       }
     ],
     "shells": [
