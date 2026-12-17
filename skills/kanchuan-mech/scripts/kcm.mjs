@@ -7,7 +7,7 @@
 //   node kcm.mjs preview my.json --lesson transmission   或 --experiment belt_off，可用 --at 指定原时间轴上的秒数
 //   node kcm.mjs preview my.json --yaw 0 --pitch 0 --zoom 3 --center 4,3,0 --at 1.2,2.5   细看：指定视角、放大、取哪几个时刻
 //   node kcm.mjs collide my.json                 演示中哪些零件的顶点跑进了别的零件的实体里
-//   node kcm.mjs push    my.json                 上传到机构库，拿到 4 位编号；编辑口令存在当前目录的 .kanchuan-keys.json
+//   node kcm.mjs push    my.json                 上传到机构库，拿到 4–6 位编号；编辑口令存在当前目录的 .kanchuan-keys.json
 //   node kcm.mjs glb     my.json [输出.glb]       导出带炸开和演示动画的 GLB
 //   node kcm.mjs bake    my.json                 把自动算出的相机、炸开方向、标注点写回文件（会原地改写）
 //   node kcm.mjs import  model.glb [输出.json]    3D 模型（.glb .gltf .obj .stl）→ 机构草稿；--unit mm|cm|m、--up y|z

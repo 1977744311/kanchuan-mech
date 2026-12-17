@@ -37,7 +37,7 @@ mkdir -p ~/.agents/skills && cp -R "$d/skills/kanchuan-mech" ~/.agents/skills/
 ```bash
 node skills/kanchuan-mech/scripts/kcm.mjs check   my.json   # 校验 + 试画：字段、文字长度、每帧线段数、演示能不能走完
 node skills/kanchuan-mech/scripts/kcm.mjs preview my.json   # 预览图存到 .preview/<id>/
-node skills/kanchuan-mech/scripts/kcm.mjs push    my.json   # 上传，拿到 4 位编号
+node skills/kanchuan-mech/scripts/kcm.mjs push    my.json   # 上传，拿到 4–6 位编号
 ```
 
 在一份 JSON 里加入可选的 `knowledge`，就能让网页和眼镜播放同一段专题、显示零件关系、切换实验或按回答排查。试试滚筒洗衣机，先看电机怎样带动大轮，再对比传动皮带脱落后的动作。

@@ -83,7 +83,7 @@ node scripts/kcm.mjs preview references/examples/desk_drawer.json --experiment n
 node scripts/kcm.mjs push my.json
 ```
 
-成功后打印 4 位编号。对眼镜说「打开 1 2 3 4」就能看。编辑口令存在当前目录的 `.kanchuan-keys.json`，以后同一个 id 再 push 就是更新；这个文件别提交到公开的地方。**上传是公开的，动手前先和用户确认。**
+成功后打印 4–6 位编号。对眼镜说「打开 1 2 3 4」就能看。编辑口令存在当前目录的 `.kanchuan-keys.json`，以后同一个 id 再 push 就是更新；这个文件别提交到公开的地方。**上传是公开的，动手前先和用户确认。**
 
 公共机构库先审后发：刚上传的机构按编号、链接马上能看，审核通过后才出现在机构库和搜索里。名字、说明、字幕、毛病里不能有网址、联系方式和长串号码。每个来源每天能新建的数量有限，太频繁会回「过一分钟再试」。
 
